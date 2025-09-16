@@ -7,7 +7,11 @@ import matplotlib.pyplot as plt
 # Local libraries
 from ariel.utils.renderers import video_renderer
 from ariel.utils.video_recorder import VideoRecorder
-from ariel.simulation.environments.simple_flat_world import SimpleFlatWorld
+from ariel.simulation.environments import (
+    SimpleFlatWorld, AmphitheatreTerrainWorld,
+    BoxyRugged, CraterTerrainWorld, PyramidWorld,
+    RuggedTerrainWorld, TiltedFlatWorld,
+)
 
 # import prebuilt robot phenotypes
 from ariel.body_phenotypes.robogen_lite.prebuilt_robots.gecko import gecko
@@ -15,7 +19,7 @@ from ariel.body_phenotypes.robogen_lite.prebuilt_robots.gecko import gecko
 # Keep track of data / history
 HISTORY = []
 
-def random_move(model, data, to_track) -> None:
+def random_move(model: mujoco._structs.MjModel, data: mujoco._structs.MjData, to_track) -> None:
     """Generate random movements for the robot's joints.
     
     The mujoco.set_mjcb_control() function will always give 
@@ -37,7 +41,8 @@ def random_move(model, data, to_track) -> None:
     """
 
     # Get the number of joints
-    num_joints = model.nu 
+    num_joints = model.nu # 8
+    
     
     # Hinges take values between -pi/2 and pi/2
     hinge_range = np.pi/2
